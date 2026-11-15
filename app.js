@@ -40,6 +40,7 @@
     initFAQAccordion();
     initMobileDrawer();
     initBookingCalculator();
+    initMarinaMapTabs();
   });
 
   // ==========================================================================
@@ -566,5 +567,92 @@
       });
     });
   }
+
+  // ==========================================================================
+  // 10. MARINA LOCATIONS MAP TABS (Clean Minimalist Card)
+  // ==========================================================================
+  function initMarinaMapTabs() {
+    const pills = document.querySelectorAll('.map-pill');
+    const iframe = document.getElementById('marina-iframe');
+    const titleEl = document.getElementById('map-hub-title');
+    const addressEl = document.getElementById('map-address-text');
+    const coordsEl = document.getElementById('map-coords-text');
+    const hoursEl = document.getElementById('map-hub-hours');
+    const tagEl = document.getElementById('map-hub-tag');
+    const directLink = document.getElementById('map-direct-link');
+
+    if (!pills.length || !iframe) return;
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+
+        const mapUrl = pill.getAttribute('data-map-url');
+        const title = pill.getAttribute('data-title');
+        const address = pill.getAttribute('data-address');
+        const coords = pill.getAttribute('data-coords');
+        const hours = pill.getAttribute('data-hours');
+        const tag = pill.getAttribute('data-tag');
+        const navUrl = pill.getAttribute('data-nav-url');
+
+        if (mapUrl && iframe) iframe.src = mapUrl;
+        if (title && titleEl) titleEl.textContent = title;
+        if (address && addressEl) addressEl.textContent = address;
+        if (coords && coordsEl) coordsEl.textContent = coords;
+        if (hours && hoursEl) hoursEl.textContent = `✦ Open ${hours}`;
+        if (tag && tagEl) tagEl.textContent = tag;
+        if (navUrl && directLink) directLink.href = navUrl;
+      });
+    });
+  }
+
+  // ==========================================================================
+  // 11. HILTON WAVES MAP MODAL
+  // ==========================================================================
+  function toggleMapModal(show) {
+    const modal = document.getElementById('mapModal');
+    const highResImg = document.getElementById('highResMap');
+    const fullMapPath = "assets/tourism-map.png";
+
+    if (!modal || !highResImg) return;
+
+    if (show) {
+      modal.style.display = 'flex';
+      modal.classList.remove('hidden');
+
+      setTimeout(() => modal.classList.add('show'), 10);
+      document.body.style.overflow = 'hidden';
+
+      highResImg.src = fullMapPath;
+
+      const revealImage = () => {
+        highResImg.classList.remove('opacity-0');
+        highResImg.classList.add('opacity-100');
+
+        const wrapper = document.getElementById('mapWrapper');
+        if (wrapper) {
+          wrapper.scrollLeft = (wrapper.scrollWidth - wrapper.clientWidth) / 2;
+          wrapper.scrollTop = (wrapper.scrollHeight - wrapper.clientHeight) / 4;
+        }
+      };
+
+      if (highResImg.complete) {
+        revealImage();
+      } else {
+        highResImg.onload = revealImage;
+      }
+    } else {
+      modal.classList.remove('show');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+        highResImg.classList.add('opacity-0');
+      }, 500);
+      document.body.style.overflow = '';
+    }
+  }
+
+  window.toggleMapModal = toggleMapModal;
 
 })();

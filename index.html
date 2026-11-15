@@ -29,7 +29,9 @@
   <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="./assets/kochi-yacht-sunset.jpg" />
 
-  <!-- Stylesheet -->
+  <!-- Stylesheet & Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,600;0,700;1,700&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Schema.org Structured Data -->
@@ -115,6 +117,7 @@
 
         <a href="#reviews-section" class="nav-item-link">Reviews</a>
         <a href="#faq-section" class="nav-item-link">FAQ</a>
+        <a href="#marina-locations-section" class="nav-item-link">Marinas</a>
       </nav>
 
       <!-- Header Actions -->
@@ -182,6 +185,7 @@
         <a href="#experience-section" class="mobile-nav-link">VIP Services</a>
         <a href="#reviews-section" class="mobile-nav-link">Guest Reviews</a>
         <a href="#faq-section" class="mobile-nav-link">Frequently Asked Questions</a>
+        <a href="#marina-locations-section" class="mobile-nav-link">Marinas & Docks Map</a>
       </div>
 
       <div style="margin-top:auto; padding-top:1.5rem;">
@@ -541,6 +545,56 @@
     </section>
 
     <!-- ==========================================================================
+         OUR LOCATION (FROM HILTON WAVES)
+         ========================================================================== -->
+    <section class="hw-location-section py-16 md:py-24 bg-white reveal">
+      <div class="hw-location-container max-w-6xl mx-auto px-4 md:px-6 text-center">
+        <h2 class="hw-location-title text-3xl md:text-5xl font-oswald font-bold text-[#001B3D] uppercase tracking-tighter mb-3 italic">
+          Our <span class="hw-location-accent text-[#C5A059]">Location</span>
+        </h2>
+        <p class="hw-location-subtitle text-gray-400 text-[10px] md:text-[11px] mb-8 md:mb-12 uppercase tracking-[0.3em] font-bold">
+          Dubai Harbour • Dubai Marina • Night &amp; Day Operations
+        </p>
+
+        <div class="hw-location-card relative group cursor-pointer max-w-4xl mx-auto overflow-hidden rounded-2xl md:rounded-[2.5rem] shadow-xl border border-gray-100 bg-gray-50" 
+             onclick="toggleMapModal(true)">
+          
+          <img src="assets/tourism-map.png" 
+               alt="Hilton Waves Location Map" 
+               class="hw-location-img w-full h-[300px] md:h-[500px] object-cover transition-transform duration-700 group-hover:scale-105">
+          
+          <div class="hw-location-overlay absolute inset-0 bg-[#001B3D]/30 group-hover:bg-[#001B3D]/60 transition-all duration-300 flex flex-col items-center justify-center">
+            <div class="hw-location-zoom-btn p-5 md:p-6 rounded-full bg-[#C5A059] text-[#001B3D] shadow-lg transform scale-90 md:scale-100 group-hover:scale-110 transition-all duration-300">
+              <i class="fas fa-search-plus text-2xl md:text-3xl"></i>
+            </div>
+            <span class="hw-location-tap-text mt-4 text-white font-bold text-[10px] uppercase tracking-[0.2em]">Tap to Zoom Route Map</span>
+          </div>
+
+          <div class="hw-location-live-badge absolute bottom-4 left-4 md:bottom-8 md:left-8 bg-white/95 px-4 py-2 md:px-6 md:py-3 rounded-full flex items-center gap-2 md:gap-3 shadow-md">
+            <div class="hw-location-pulse-dot w-2 h-2 bg-green-500 rounded-full animate-ping"></div>
+            <span class="hw-location-live-text text-[#001B3D] font-bold text-[9px] md:text-[10px] uppercase tracking-widest">Live Ops</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Zoom Modal -->
+    <div id="mapModal" class="fixed inset-0 z-[99999] hidden bg-[#001B3D] flex items-center justify-center transition-all duration-300">
+      <button onclick="toggleMapModal(false)" class="hw-map-modal-close absolute top-6 right-6 z-[100001] bg-[#C5A059] text-[#001B3D] w-12 h-12 rounded-full flex items-center justify-center shadow-2xl active:scale-90" aria-label="Close Map Modal">
+        <i class="fas fa-times text-xl"></i>
+      </button>
+
+      <div id="mapWrapper" class="hw-map-wrapper w-full h-full overflow-auto flex items-start justify-center p-2 md:p-10 cursor-zoom-out" onclick="toggleMapModal(false)">
+        <img id="highResMap" 
+             src="" 
+             class="hw-high-res-map max-w-none shadow-2xl rounded-lg transition-opacity duration-300 opacity-0" 
+             style="width: 2500px; max-width: 400%; height: auto; margin-top: auto; margin-bottom: auto;" 
+             alt="Dubai Harbour Detailed Map"
+             onclick="event.stopPropagation()">
+      </div>
+    </div>
+
+    <!-- ==========================================================================
          6. THE STANDARD YOU FEEL (LUXURY EXPERIENCE)
          ========================================================================== -->
     <section class="experience-section" id="experience-section">
@@ -699,7 +753,31 @@
     </section>
 
     <!-- ==========================================================================
-         8. PEOPLE ALSO ASK (FAQ ACCORDION)
+         8. VIP CHAUFFEUR & HELITOUR BANNER
+         ========================================================================== -->
+    <section class="supercar-section">
+      <div class="container">
+        <div class="supercar-banner-card">
+          <img src="./assets/bolgatty-marina-yacht.jpg"
+            alt="Kerala VIP Chauffeur and Marina" class="supercar-bg-img" loading="lazy" />
+          <div class="supercar-content">
+            <span class="supercar-tag">Sister VIP Experience</span>
+            <h2 class="supercar-title">Visit Also Our Kerala VIP Chauffeur & Helitour Services</h2>
+            <p class="supercar-desc">
+              Complete your luxury Kerala journey. Seamless airport transfers in Mercedes-Benz S-Class, helicopter charters from Kochi to Munnar and Kumarakom, and private backwater villa concierges.
+            </p>
+            <div style="margin-top: 1.25rem;">
+              <a href="https://wa.me/919876543210?text=Hi%20Elite%20Rentals%20Kerala%2C%20I%20am%20interested%20in%20VIP%20Chauffeur%20and%20Helicopter%20Transfers" target="_blank" rel="noopener noreferrer" class="btn-gold">
+                Explore VIP Concierge Fleet
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         9. PEOPLE ALSO ASK (FAQ ACCORDION)
          ========================================================================== -->
     <section class="faq-section" id="faq-section">
       <div class="container faq-container-narrow">
@@ -788,23 +866,85 @@
     </section>
 
     <!-- ==========================================================================
-         9. VIP CHAUFFEUR & HELITOUR BANNER
+         10. MARINA LOCATIONS & INTERACTIVE MAP SECTION
          ========================================================================== -->
-    <section class="supercar-section">
+    <section class="marina-map-section" id="marina-locations-section">
       <div class="container">
-        <div class="supercar-banner-card">
-          <img src="./assets/bolgatty-marina-yacht.jpg"
-            alt="Kerala VIP Chauffeur and Marina" class="supercar-bg-img" loading="lazy" />
-          <div class="supercar-content">
-            <span class="supercar-tag">Sister VIP Experience</span>
-            <h2 class="supercar-title">Visit Also Our Kerala VIP Chauffeur & Helitour Services</h2>
-            <p class="supercar-desc">
-              Complete your luxury Kerala journey. Seamless airport transfers in Mercedes-Benz S-Class, helicopter charters from Kochi to Munnar and Kumarakom, and private backwater villa concierges.
-            </p>
-            <div style="margin-top: 1.25rem;">
-              <a href="https://wa.me/919876543210?text=Hi%20Elite%20Rentals%20Kerala%2C%20I%20am%20interested%20in%20VIP%20Chauffeur%20and%20Helicopter%20Transfers" target="_blank" rel="noopener noreferrer" class="btn-gold">
-                Explore VIP Concierge Fleet
-              </a>
+        <div class="section-head-center">
+          <span class="section-subtitle-tag">Locations</span>
+          <h2 class="section-main-title">Our Marinas &amp; Departure Docks</h2>
+          <p class="section-lead-text">
+            Depart directly from our private boarding points across Kerala with dedicated reception lounges, valet parking, and private yacht tenders.
+          </p>
+        </div>
+
+        <!-- Clean Minimalist Modern Map Card -->
+        <div class="simple-map-card">
+          <!-- Top Segmented Location Switcher -->
+          <div class="map-card-header">
+            <div class="map-pills-nav" role="tablist">
+              <button type="button" class="map-pill active" data-marina="bolgatty" data-tag="Primary Superyacht Hub" data-title="Bolgatty Marina &amp; Yacht Club" data-address="Bolgatty Palace Island, Mulavukad, Kochi, Kerala 682504" data-coords="9.9868° N, 76.2694° E" data-hours="06:00 AM – 11:30 PM Daily" data-map-url="https://maps.google.com/maps?q=Bolgatty+Marina+Kochi+Kerala&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" data-nav-url="https://maps.google.com/?q=Bolgatty+Marina+Kochi+Kerala">
+                <span class="pill-dot"></span>
+                <span>Kochi (Bolgatty Marina)</span>
+              </button>
+              <button type="button" class="map-pill" data-marina="alleppey" data-tag="Heritage Backwater Hub" data-title="Finishing Point Heritage Marina" data-address="Finishing Point Road, Punnamada, Alappuzha, Kerala 688006" data-coords="9.5085° N, 76.3533° E" data-hours="06:00 AM – 09:30 PM Daily" data-map-url="https://maps.google.com/maps?q=Finishing+Point+Alappuzha+Kerala&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" data-nav-url="https://maps.google.com/?q=Finishing+Point+Alappuzha+Kerala">
+                <span class="pill-dot"></span>
+                <span>Alleppey (Punnamada)</span>
+              </button>
+              <button type="button" class="map-pill" data-marina="kumarakom" data-tag="Lakefront Catamaran Hub" data-title="Kumarakom Lakefront Marina" data-address="Kavanattinkara, Kumarakom, Kottayam, Kerala 686563" data-coords="9.6175° N, 76.4300° E" data-hours="06:00 AM – 10:00 PM Daily" data-map-url="https://maps.google.com/maps?q=Kumarakom+Kerala+Lake+Marina&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" data-nav-url="https://maps.google.com/?q=Kumarakom+Kerala+Lake+Marina">
+                <span class="pill-dot"></span>
+                <span>Kumarakom (Vembanad)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Location Detail Bar -->
+          <div class="map-location-bar">
+            <div class="map-location-info">
+              <div class="map-location-tag-row">
+                <span class="map-gold-badge" id="map-hub-tag">Primary Superyacht Hub</span>
+                <span class="map-hours-text" id="map-hub-hours">✦ Open 06:00 AM – 11:30 PM Daily</span>
+              </div>
+              <h3 class="map-location-title" id="map-hub-title">Bolgatty Marina &amp; Yacht Club</h3>
+              <p class="map-location-sub">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="map-address-text">Bolgatty Palace Island, Mulavukad, Kochi, Kerala 682504</span>
+                <span class="map-coords-sep">•</span>
+                <span id="map-coords-text" class="map-coords-sub">9.9868° N, 76.2694° E</span>
+              </p>
+            </div>
+            <a id="map-direct-link" href="https://maps.google.com/?q=Bolgatty+Marina+Kochi+Kerala" target="_blank" rel="noopener noreferrer" class="map-directions-btn">
+              <span>Get Directions</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+          <!-- Clean Map Embed Frame -->
+          <div class="map-embed-frame">
+            <iframe
+              id="marina-iframe"
+              src="https://maps.google.com/maps?q=Bolgatty+Marina+Kochi+Kerala&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+              title="Kerala Yacht Marina Departure Map"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              class="map-iframe-el">
+            </iframe>
+          </div>
+
+          <!-- Minimalist Amenities Strip -->
+          <div class="map-card-strip">
+            <div class="map-strip-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Instant Boarding Access</span>
+            </div>
+            <div class="map-strip-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Maritime Board Verified Docks</span>
+            </div>
+            <div class="map-strip-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              <span>Complimentary Valet Parking</span>
             </div>
           </div>
         </div>
