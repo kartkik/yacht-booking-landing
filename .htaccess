@@ -4,8 +4,6 @@ Options -Indexes
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^api/content/?$ api/content.php [L,QSA]
-  RewriteRule ^api/yachts/?$ api/yachts.php [L,QSA]
-  RewriteRule ^api/yacht/?$ api/yacht.php [L,QSA]
 </IfModule>
 <IfModule mod_expires.c>
   ExpiresActive On

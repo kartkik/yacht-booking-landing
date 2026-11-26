@@ -18,6 +18,20 @@
   let currentCurrency = localStorage.getItem('erk_currency') || 'INR';
   let activeYachtForModal = null;
   let currentGuestCount = 2;
+  let siteContact = {
+    phone: '+971 58 507 9941',
+    whatsapp: '971585079941',
+    brandName: 'Dream Weaver Yacht Charter'
+  };
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   // --- DOM Elements ---
   const currencyBtn = document.getElementById('currency-btn');
@@ -31,17 +45,32 @@
 
   // --- Initialize App ---
   document.addEventListener('DOMContentLoaded', () => {
+    initHeaderScroll();
     initCurrencySwitcher();
     initCharterTypeSwitch();
     initGuestSteppers();
-    initFleetRendering();
-    initCarouselScrollArrows();
+    initSiteCMS();
     initSearchFilter();
     initFAQAccordion();
     initMobileDrawer();
     initBookingCalculator();
     initMarinaMapTabs();
   });
+
+  // ==========================================================================
+  // 0. TRANSPARENT-TO-WHITE HEADER ON SCROLL
+  // ==========================================================================
+  function initHeaderScroll() {
+    const header = document.getElementById('site-header');
+    if (!header || !header.classList.contains('header-transparent')) return;
+
+    const updateHeader = () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    };
+
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+  }
 
   // ==========================================================================
   // 1. CURRENCY SWITCHER
@@ -170,7 +199,7 @@
     if (searchBtn) {
       searchBtn.addEventListener('click', () => {
         const targetPriceVal = priceFilter ? parseInt(priceFilter.value, 10) : 0;
-        
+
         // Filter fleet cards
         const allCards = document.querySelectorAll('.yacht-card');
         let matchedCount = 0;
@@ -178,7 +207,7 @@
         allCards.forEach((card) => {
           const cardPrice = parseInt(card.getAttribute('data-price-inr') || card.getAttribute('data-price-aed'), 10) || 0;
           const cardCap = parseInt(card.getAttribute('data-guest-cap'), 10) || 100;
-          
+
           let matchesPrice = true;
           if (targetPriceVal === 1) matchesPrice = cardPrice < 25000;
           else if (targetPriceVal === 2) matchesPrice = cardPrice >= 25000 && cardPrice <= 50000;
@@ -206,46 +235,399 @@
   }
 
   // ==========================================================================
-  // 3. FLEET RENDERING & CARD CAROUSELS
+  // 3. DYNAMIC CMS SYNCHRONIZATION & FLEET CAROUSELS
   // ==========================================================================
-  function initFleetRendering() {
-    if (typeof YACHTS_DATA === 'undefined' || !Array.isArray(YACHTS_DATA)) {
-      console.warn('YACHTS_DATA is not available.');
-      return;
-    }
-    // Load admin CMS overrides then render merged data
-    fetch('/api/yachts')
+  function initSiteCMS() {
+    fetch('/api/site')
       .then(r => r.json())
-      .then(json => renderFleetWithOverrides((json.success && json.data) ? json.data : {}))
-      .catch(()  => renderFleetWithOverrides({}));
+      .then(json => {
+        if (!json.success || !json.data) throw new Error('Invalid CMS response');
+        const { hero, categories, yachts, content } = json.data;
+        if (content) applyContentSections(content);
+        if (hero) applyHeroConfig(hero);
+        applyDynamicCategoriesAndFleet(categories || [], yachts || []);
+      })
+      .catch(() => {
+        renderStaticFallbackFleet();
+        initCarouselScrollArrows();
+      });
   }
 
-  function renderFleetWithOverrides(overrides) {
-    const merged = YACHTS_DATA.map(yacht => {
-      const ov = overrides[yacht.id];
-      if (!ov) return yacht;
-      return Object.assign({}, yacht, {
-        name:       ov.name       || yacht.name,
-        coverImage: ov.coverImage || yacht.coverImage,
-        gallery:    (ov.gallery && ov.gallery.length > 0) ? ov.gallery : yacht.gallery
+  function applyHeroConfig(hero) {
+    const heroSection = document.getElementById('hero-section');
+    const header = document.getElementById('site-header');
+    if (heroSection) {
+      const enabled = hero.enabled !== false;
+      heroSection.style.display = enabled ? '' : 'none';
+      if (header) {
+        if (!enabled) {
+          header.classList.remove('header-transparent');
+          header.classList.add('scrolled');
+        } else {
+          header.classList.add('header-transparent');
+        }
+      }
+      const searchWrapper = document.querySelector('.search-bar-wrapper');
+      if (searchWrapper && !enabled) {
+        searchWrapper.style.marginTop = '5.5rem';
+      }
+    }
+
+    const bg = document.getElementById('hero-img-bg');
+    const srcMobile = document.getElementById('hero-src-mobile');
+    if (hero.backgroundImage) {
+      if (bg) bg.src = hero.backgroundImage;
+      if (srcMobile) srcMobile.srcset = hero.backgroundImage;
+    }
+    if (bg && hero.imagePosition) {
+      bg.style.objectPosition = hero.imagePosition;
+    }
+
+    const eyebrowEl = document.getElementById('hero-eyebrow-el');
+    if (eyebrowEl) {
+      if (hero.subtitle && hero.subtitle.trim()) {
+        eyebrowEl.textContent = hero.subtitle.trim();
+        eyebrowEl.style.display = 'inline-block';
+      } else {
+        eyebrowEl.style.display = 'none';
+      }
+    }
+
+    const titleEl = document.getElementById('hero-title-el');
+    if (titleEl && hero.title) {
+      const parts = hero.title.trim().split(' ');
+      const first = escapeHtml(parts.shift());
+      const rest = parts.length ? ' ' + escapeHtml(parts.join(' ')) : '';
+      titleEl.innerHTML = `<span class="text-gold">${first}</span>${rest}`;
+    }
+
+    const descEl = document.getElementById('hero-subtitle-el');
+    if (descEl && hero.description !== undefined) {
+      descEl.textContent = hero.description;
+    }
+
+    const primaryCta = document.getElementById('hero-primary-cta');
+    if (primaryCta) {
+      if (hero.ctaText) primaryCta.textContent = hero.ctaText;
+      if (hero.ctaUrl) primaryCta.href = hero.ctaUrl;
+    }
+
+    const secondaryCta = document.getElementById('hero-secondary-cta');
+    if (secondaryCta) {
+      const span = secondaryCta.querySelector('span');
+      if (hero.secondaryCtaText && span) span.textContent = hero.secondaryCtaText;
+      if (hero.secondaryCtaUrl) secondaryCta.href = hero.secondaryCtaUrl;
+    }
+
+    const featList = document.getElementById('hero-features-list');
+    if (featList && Array.isArray(hero.features) && hero.features.length) {
+      featList.innerHTML = hero.features.map(f => `
+        <li class="hero-feat-item">
+          <span class="hero-feat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          ${escapeHtml(f)}
+        </li>
+      `).join('');
+    }
+  }
+
+  function applyDynamicCategoriesAndFleet(categories, yachts) {
+    const container = document.getElementById('fleet-categories-container');
+    const fleetDropdown = document.getElementById('fleet-dropdown-menu');
+    const mobileFleetLinks = document.getElementById('mobile-fleet-links');
+    const footerCats = document.getElementById('footer-categories-list');
+
+    const sortedCats = categories.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+
+    if (container) {
+      container.innerHTML = '';
+      if (!sortedCats.length) {
+        container.innerHTML = '<p style="text-align:center;color:var(--gray);padding:2rem 0;">No active fleet categories configured.</p>';
+      }
+
+      sortedCats.forEach((cat, idx) => {
+        const catYachts = yachts
+          .filter(y => y.categoryId === cat.id || y.categorySlug === cat.slug)
+          .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+        const secId = `cat-${cat.slug}-sec`;
+        const trackId = `track-${cat.slug}`;
+        const num = String(idx + 1).padStart(2, '0');
+
+        const block = document.createElement('div');
+        block.className = 'category-block';
+        block.id = secId;
+        block.innerHTML = `
+          <div class="category-header">
+            <div>
+              <span class="category-badge-count">${num} · EXCLUSIVE YACHT BRANDING</span>
+              <h2 class="category-title">${escapeHtml(cat.name)}</h2>
+              ${cat.description ? `<p style="font-size:0.82rem;color:var(--gray);margin-top:0.25rem;max-width:64ch;">${escapeHtml(cat.description)}</p>` : ''}
+            </div>
+            <div class="category-header-controls">
+              <a href="#${secId}" class="btn-pill-filter">See all (${catYachts.length})</a>
+              <button type="button" class="carousel-arrow-btn prev" data-target-track="${trackId}" aria-label="Previous">
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5l-5 5 5 5"/></svg>
+              </button>
+              <button type="button" class="carousel-arrow-btn next" data-target-track="${trackId}" aria-label="Next">
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 5l5 5-5 5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="yacht-carousel-track" id="${trackId}"></div>
+        `;
+        container.appendChild(block);
+
+        const track = block.querySelector(`#${trackId}`);
+        if (catYachts.length === 0) {
+          track.innerHTML = '<p style="font-size:0.85rem;color:var(--gray);padding:1rem 0;">No active yachts in this category yet.</p>';
+        } else {
+          catYachts.forEach(yacht => track.appendChild(createYachtCard(yacht)));
+        }
       });
-    });
+    }
 
+    if (fleetDropdown) {
+      fleetDropdown.innerHTML = sortedCats.map(cat => {
+        const count = yachts.filter(y => y.categoryId === cat.id || y.categorySlug === cat.slug).length;
+        return `<a href="#cat-${cat.slug}-sec" class="nav-dropdown-link">${escapeHtml(cat.name)} <span>${count} yachts</span></a>`;
+      }).join('');
+    }
+
+    if (mobileFleetLinks) {
+      mobileFleetLinks.innerHTML = sortedCats.map(cat =>
+        `<a href="#cat-${cat.slug}-sec" class="mobile-nav-link">${escapeHtml(cat.name)}</a>`
+      ).join('');
+      mobileFleetLinks.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          if (mobileDrawer) {
+            mobileDrawer.classList.remove('open');
+            document.body.style.overflow = '';
+          }
+        });
+      });
+    }
+
+    if (footerCats) {
+      footerCats.innerHTML = sortedCats.map(cat =>
+        `<li><a href="#cat-${cat.slug}-sec" class="footer-link">${escapeHtml(cat.name)}</a></li>`
+      ).join('');
+    }
+
+    initCarouselScrollArrows();
+  }
+
+  function renderStaticFallbackFleet() {
+    if (typeof YACHTS_DATA === 'undefined' || !Array.isArray(YACHTS_DATA)) return;
     const categories = [
-      { id: 'comfort',      containerId: 'track-comfort'      },
-      { id: 'comfort-plus', containerId: 'track-comfort-plus' },
-      { id: 'business',     containerId: 'track-business'     },
-      { id: 'first-class',  containerId: 'track-first-class'  },
-      { id: 'exclusive',    containerId: 'track-exclusive'    }
+      { id: 'essential',    containerId: 'track-essential'    },
+      { id: 'select',       containerId: 'track-select'       },
+      { id: 'elite',        containerId: 'track-elite'        },
+      { id: 'ultra-luxury', containerId: 'track-ultra-luxury' }
     ];
-
     categories.forEach(({ id, containerId }) => {
       const container = document.getElementById(containerId);
       if (!container) return;
-      const yachts = merged.filter(y => y.categorySlug === id);
+      const yachts = YACHTS_DATA.filter(y => y.categorySlug === id);
       container.innerHTML = '';
       yachts.forEach(yacht => container.appendChild(createYachtCard(yacht)));
     });
+  }
+
+  function applyContentSections(content) {
+    if (content.seo) {
+      if (content.seo.title) document.title = content.seo.title;
+      const setMeta = (sel, val) => {
+        const el = document.querySelector(sel);
+        if (el && val) el.setAttribute('content', val);
+      };
+      setMeta('meta[name="description"]', content.seo.description);
+      setMeta('meta[name="keywords"]', content.seo.keywords);
+      setMeta('meta[property="og:title"]', content.seo.ogTitle || content.seo.title);
+      setMeta('meta[property="og:description"]', content.seo.ogDescription || content.seo.description);
+      setMeta('meta[property="og:image"]', content.seo.ogImage);
+    }
+
+    const trustGrid = document.getElementById('trust-grid');
+    if (trustGrid && Array.isArray(content.whyChooseUs) && content.whyChooseUs.length) {
+      const icons = [
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7l-9-5z"/><path d="m9 12 2 2 4-4"/></svg>',
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h12"/></svg>',
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+      ];
+      trustGrid.innerHTML = content.whyChooseUs.map((item, i) => `
+        <div class="trust-card">
+          <div class="trust-icon-box">${icons[i % icons.length]}</div>
+          <div class="trust-text-col">
+            <span class="trust-card-title">${escapeHtml(item.title)}</span>
+            <span class="trust-card-sub">${escapeHtml(item.subtitle)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const servicesMenu = document.getElementById('services-dropdown-menu');
+    if (servicesMenu && Array.isArray(content.services) && content.services.length) {
+      servicesMenu.innerHTML = content.services.map(s =>
+        `<a href="${escapeHtml(s.href || '#experience-section')}" class="nav-dropdown-link">${escapeHtml(s.title)}</a>`
+      ).join('');
+    }
+
+    if (content.about) {
+      const eyebrow = document.getElementById('exp-eyebrow');
+      const title = document.getElementById('exp-title');
+      const desc = document.getElementById('exp-desc');
+      const grid = document.getElementById('exp-grid');
+      if (eyebrow && content.about.eyebrow) eyebrow.textContent = content.about.eyebrow;
+      if (title && content.about.title) title.textContent = content.about.title;
+      if (desc && content.about.description) desc.textContent = content.about.description;
+      if (grid && Array.isArray(content.about.cards) && content.about.cards.length) {
+        grid.innerHTML = content.about.cards.map(c => `
+          <div class="exp-card">
+            <div class="exp-img-wrap">
+              <img src="${escapeHtml(c.image || './assets/kochi-yacht-sunset.jpg')}" alt="${escapeHtml(c.title)}" class="exp-img" loading="lazy" />
+            </div>
+            <div class="exp-card-body">
+              <h3 class="exp-card-title">${escapeHtml(c.title)}</h3>
+              <p class="exp-card-desc">${escapeHtml(c.description)}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    if (content.vipBanner) {
+      const vb = content.vipBanner;
+      const img = document.getElementById('vip-bg-img');
+      const tag = document.getElementById('vip-tag');
+      const title = document.getElementById('vip-title');
+      const desc = document.getElementById('vip-desc');
+      const btn = document.getElementById('vip-btn');
+      if (img && vb.backgroundImage) img.src = vb.backgroundImage;
+      if (tag && vb.tag) tag.textContent = vb.tag;
+      if (title && vb.title) title.textContent = vb.title;
+      if (desc && vb.description) desc.textContent = vb.description;
+      if (btn) {
+        if (vb.buttonText) btn.textContent = vb.buttonText;
+        if (vb.buttonUrl) btn.href = vb.buttonUrl;
+      }
+    }
+
+    const reviewsGrid = document.getElementById('reviews-grid');
+    if (reviewsGrid && Array.isArray(content.reviews) && content.reviews.length) {
+      reviewsGrid.innerHTML = content.reviews.map(r => `
+        <div class="review-card">
+          <div class="review-stars">${'★'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)))}</div>
+          <p class="review-quote">"${escapeHtml(r.quote)}"</p>
+          <div class="review-author-row">
+            <div class="author-avatar">${escapeHtml(r.initials || (r.author || 'DW').slice(0, 2).toUpperCase())}</div>
+            <div class="author-meta">
+              <span class="author-name">${escapeHtml(r.author)}</span>
+              <span class="author-yacht">Chartered: ${escapeHtml(r.yacht)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const faqList = document.getElementById('faq-list');
+    if (faqList && Array.isArray(content.faqs) && content.faqs.length) {
+      faqList.innerHTML = content.faqs.map(f => `
+        <div class="faq-card">
+          <button type="button" class="faq-question-btn">
+            <span>${escapeHtml(f.question)}</span>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer-pane">
+            <div class="faq-answer-inner">${escapeHtml(f.answer)}</div>
+          </div>
+        </div>
+      `).join('');
+      initFAQAccordion();
+    }
+
+    const pillsNav = document.getElementById('map-pills-nav');
+    if (pillsNav && Array.isArray(content.marinas) && content.marinas.length) {
+      pillsNav.innerHTML = content.marinas.map((m, idx) => `
+        <button type="button" class="map-pill ${idx === 0 ? 'active' : ''}"
+          data-marina="${escapeHtml(m.id)}"
+          data-tag="${escapeHtml(m.tag)}"
+          data-title="${escapeHtml(m.title)}"
+          data-address="${escapeHtml(m.address)}"
+          data-coords="${escapeHtml(m.coords)}"
+          data-hours="${escapeHtml(m.hours)}"
+          data-map-url="${escapeHtml(m.mapUrl)}"
+          data-nav-url="${escapeHtml(m.navUrl)}">
+          <span class="pill-dot"></span>
+          <span>${escapeHtml(m.name)}</span>
+        </button>
+      `).join('');
+      initMarinaMapTabs();
+      const firstPill = pillsNav.querySelector('.map-pill');
+      if (firstPill) firstPill.click();
+    }
+
+    if (content.contact) {
+      const c = content.contact;
+      if (c.phone) siteContact.phone = c.phone;
+      if (c.whatsapp) siteContact.whatsapp = String(c.whatsapp).replace(/\D/g, '') || siteContact.whatsapp;
+
+      const telHref = 'tel:' + String(siteContact.phone).replace(/\s+/g, '');
+      const defaultWaMsg = encodeURIComponent('Hi Dream Weaver Yacht Charter, I would like to inquire about a yacht booking in Dubai.');
+      const waHref = `https://wa.me/${siteContact.whatsapp}?text=${defaultWaMsg}`;
+
+      document.querySelectorAll('.whatsapp-header-btn, .btn-floating-wa, .mobile-bar-wa-btn, .mobile-drawer .btn-modal-whatsapp').forEach(a => { a.href = waHref; });
+      document.querySelectorAll('.mobile-bar-call-btn, #footer-phone-link').forEach(a => { a.href = telHref; });
+
+      const phoneText = document.getElementById('footer-phone-text');
+      const emailLink = document.getElementById('footer-email-link');
+      const emailText = document.getElementById('footer-email-text');
+      const addrText = document.getElementById('footer-address-text');
+      if (phoneText && c.phone) phoneText.textContent = c.phone;
+      if (emailLink && c.email) {
+        emailLink.href = c.email.includes('@')
+          ? `mailto:${c.email}`
+          : (c.email.startsWith('http') ? c.email : `https://${c.email}`);
+      }
+      if (emailText && c.email) emailText.textContent = c.email;
+      if (addrText && c.address) addrText.textContent = c.address;
+
+      const igLink = document.getElementById('hero-instagram-link');
+      const igLabel = document.getElementById('hero-instagram-label');
+      const gLink = document.getElementById('hero-google-link');
+      if (igLink && c.instagramUrl) igLink.href = c.instagramUrl;
+      if (igLabel && c.instagramLabel) igLabel.textContent = c.instagramLabel;
+      if (gLink && c.googleUrl) gLink.href = c.googleUrl;
+    }
+
+    if (content.footer) {
+      const f = content.footer;
+      if (f.brandTitle) siteContact.brandName = `${f.brandTitle} ${f.brandSubtitle || ''}`.trim();
+      document.querySelectorAll('.brand-emblem').forEach(img => {
+        if (f.brandLogo) img.src = f.brandLogo;
+      });
+      if (f.brandTitle) {
+        const parts = f.brandTitle.trim().split(' ');
+        const first = escapeHtml(parts.shift());
+        const rest = parts.length ? ` <span class="text-gold">${escapeHtml(parts.join(' '))}</span>` : '';
+        document.querySelectorAll('.brand-title, #footer-brand-title').forEach(el => {
+          el.innerHTML = `${first}${rest}`;
+        });
+      }
+      if (f.brandSubtitle) {
+        document.querySelectorAll('.brand-sub').forEach(el => { el.textContent = f.brandSubtitle; });
+      }
+      const bio = document.getElementById('footer-bio');
+      const acc1 = document.getElementById('footer-acc-1');
+      const acc2 = document.getElementById('footer-acc-2');
+      const copy = document.getElementById('footer-copyright');
+      if (bio && f.bio) bio.textContent = f.bio;
+      if (acc1 && f.accreditation1) acc1.textContent = f.accreditation1;
+      if (acc2 && f.accreditation2) acc2.textContent = f.accreditation2;
+      if (copy && f.copyright) copy.textContent = f.copyright;
+    }
   }
 
   function createYachtCard(yacht) {
@@ -261,7 +643,7 @@
     const gallery = (yacht.gallery && yacht.gallery.length > 0) ? yacht.gallery : [yacht.coverImage];
 
     card.innerHTML = `
-      <div class="yacht-media-container" style="cursor:pointer;" onclick="window.location.href='yacht-detail.html?id=${yacht.id}'">
+      <div class="yacht-media-container">
         <img src="${gallery[0]}" alt="${yacht.name}" class="yacht-img" loading="lazy">
         
         <button type="button" class="card-nav-arrow prev" aria-label="Previous Photo">
@@ -346,9 +728,9 @@
         if (navigator.share) {
           navigator.share({
             title: yacht.name,
-            text: `Check out ${yacht.name} on Elite Rentals Kerala!`,
+            text: `Check out ${yacht.name} on ${siteContact.brandName}!`,
             url: window.location.href
-          }).catch(() => {});
+          }).catch(() => { });
         } else {
           navigator.clipboard.writeText(window.location.href);
           alert(`Link to ${yacht.name} copied to clipboard!`);
@@ -367,6 +749,8 @@
 
   function initCarouselScrollArrows() {
     document.querySelectorAll('.carousel-arrow-btn').forEach((btn) => {
+      if (btn.dataset.carouselBound) return;
+      btn.dataset.carouselBound = '1';
       btn.addEventListener('click', () => {
         const targetTrackId = btn.getAttribute('data-target-track');
         const track = document.getElementById(targetTrackId);
@@ -475,10 +859,10 @@
         const addonText = selectedAddons.length > 0 ? ` with ${selectedAddons.join(', ')}` : '';
 
         const msg = encodeURIComponent(
-          `Hi Elite Rentals Kerala! I'd like to book ${activeYachtForModal.name} for ${hours} hours on ${date} for ${guests} guests${addonText}. Estimated Quote: ${totalText}. Is this yacht available?`
+          `Hi ${siteContact.brandName}! I'd like to book ${activeYachtForModal.name} for ${hours} hours on ${date} for ${guests} guests${addonText}. Estimated Quote: ${totalText}. Is this yacht available?`
         );
 
-        window.open(`https://wa.me/919876543210?text=${msg}`, '_blank');
+        window.open(`https://wa.me/${siteContact.whatsapp}?text=${msg}`, '_blank');
       });
     }
   }
@@ -514,7 +898,8 @@
       const btn = card.querySelector('.faq-question-btn');
       const pane = card.querySelector('.faq-answer-pane');
 
-      if (btn && pane) {
+      if (btn && pane && !btn.dataset.faqBound) {
+        btn.dataset.faqBound = '1';
         btn.addEventListener('click', () => {
           const isOpen = card.classList.contains('active');
 
@@ -596,6 +981,8 @@
     if (!pills.length || !iframe) return;
 
     pills.forEach((pill) => {
+      if (pill.dataset.mapBound) return;
+      pill.dataset.mapBound = '1';
       pill.addEventListener('click', () => {
         pills.forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');

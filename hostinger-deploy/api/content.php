@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 $dataFile  = __DIR__ . '/content.json';
 $uploadDir = dirname(__DIR__) . '/assets/';
 $default = [
-    'heroTitle'       => 'Yacht Rental Kerala.',
+    'heroTitle'       => 'Yacht Rental Dubai.',
     'heroDescription' => 'Elite Rentals Kerala Ranks #1 for Luxury Maritime Charters. Cruise the tranquil backwaters, Vembanad Lake, and the Arabian Sea aboard our hand-selected fleet of Category-A yachts.',
     'heroImage'       => './assets/hero-kerala-yacht.jpg'
 ];

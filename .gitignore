@@ -1,0 +1,3 @@
+backend/.auth-secret
+backend/backups/
+backend/node_modules/

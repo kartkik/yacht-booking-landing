@@ -1,1 +1,273 @@
-{}
+{
+  "yacht-1": {
+    "name": "Azura 65 Fort Kochi Motor Yacht",
+    "coverImage": "./assets/kochi-yacht-sunset.jpg",
+    "gallery": [
+      "./assets/kochi-yacht-sunset.jpg",
+      "./assets/kerala-yacht-salon.jpg",
+      "./assets/kerala-yacht-dining.jpg"
+    ]
+  },
+  "yacht-2": {
+    "name": "Marari Breeze 52 Luxury Flybridge",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/kerala-yacht-dining.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-3": {
+    "name": "Bolgatty Diamond 58 Marina Cruiser",
+    "coverImage": "./assets/bolgatty-marina-yacht.jpg",
+    "gallery": [
+      "./assets/bolgatty-marina-yacht.jpg",
+      "./assets/kochi-yacht-sunset.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-4": {
+    "name": "Alleppey Pearl Heritage Luxury Yacht",
+    "coverImage": "./assets/alleppey-heritage-yacht.jpg",
+    "gallery": [
+      "./assets/alleppey-heritage-yacht.jpg",
+      "./assets/kerala-yacht-dining.jpg",
+      "./assets/vembanad-catamaran.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-5": {
+    "name": "Vembanad Pearl Kumarakom Catamaran",
+    "coverImage": "./assets/vembanad-catamaran.jpg",
+    "gallery": [
+      "./assets/vembanad-catamaran.jpg",
+      "./assets/kumarakom-sunset-yacht.jpg",
+      "./assets/kerala-yacht-dining.jpg"
+    ]
+  },
+  "yacht-6": {
+    "name": "Kumarakom Serenity 70 Flybridge",
+    "coverImage": "./assets/kumarakom-sunset-yacht.jpg",
+    "gallery": [
+      "./assets/kumarakom-sunset-yacht.jpg",
+      "./assets/kerala-yacht-salon.jpg",
+      "./assets/vembanad-catamaran.jpg"
+    ]
+  },
+  "yacht-7": {
+    "name": "Mythos 90 Emerald Backwaters Yacht",
+    "coverImage": "./assets/hero-kerala-yacht.jpg",
+    "gallery": [
+      "./assets/hero-kerala-yacht.jpg",
+      "./assets/kerala-yacht-salon.jpg",
+      "./assets/kerala-yacht-dining.jpg",
+      "./assets/arabian-sea-superyacht.jpg"
+    ]
+  },
+  "yacht-8": {
+    "name": "Marari Ocean Predator 85 Yacht",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/arabian-sea-superyacht.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-9": {
+    "name": "Bolgatty Royal Sovereign 95",
+    "coverImage": "./assets/bolgatty-marina-yacht.jpg",
+    "gallery": [
+      "./assets/bolgatty-marina-yacht.jpg",
+      "./assets/kumarakom-sunset-yacht.jpg",
+      "./assets/kerala-yacht-dining.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-10": {
+    "name": "Arabian Sea Azure 110 Superyacht",
+    "coverImage": "./assets/arabian-sea-superyacht.jpg",
+    "gallery": [
+      "./assets/arabian-sea-superyacht.jpg",
+      "./assets/hero-kerala-yacht.jpg",
+      "./assets/kerala-yacht-salon.jpg",
+      "./assets/kerala-yacht-dining.jpg"
+    ]
+  },
+  "yacht-11": {
+    "name": "Kochi Grand Oceanfast 140 Mega Yacht",
+    "coverImage": "./assets/arabian-sea-superyacht.jpg",
+    "gallery": [
+      "./assets/arabian-sea-superyacht.jpg",
+      "./assets/bolgatty-marina-yacht.jpg",
+      "./assets/kerala-yacht-salon.jpg",
+      "./assets/kerala-yacht-dining.jpg"
+    ]
+  },
+  "yacht-12": {
+    "name": "Vembanad Sovereign 160 Grand Banquet Yacht",
+    "coverImage": "./assets/alleppey-heritage-yacht.jpg",
+    "gallery": [
+      "./assets/alleppey-heritage-yacht.jpg",
+      "./assets/kumarakom-sunset-yacht.jpg",
+      "./assets/vembanad-catamaran.jpg",
+      "./assets/kerala-yacht-dining.jpg"
+    ]
+  },
+  "yacht-13": {
+    "name": "Marari Ocean Predator 85 Yacht (Copy)",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/arabian-sea-superyacht.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-14": {
+    "name": "Marari Ocean Predator 85 Yacht (Copy 2)",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/arabian-sea-superyacht.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-15": {
+    "name": "Marari Ocean Predator 85 Yacht (Copy 3)",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/arabian-sea-superyacht.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-16": {
+    "name": "Marari Ocean Predator 85 Yacht (Copy 4)",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/arabian-sea-superyacht.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-17": {
+    "name": "Marari Ocean Predator 85 Yacht (Copy 5)",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/arabian-sea-superyacht.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-18": {
+    "name": "Mythos 90 Emerald Backwaters Yacht (Copy)",
+    "coverImage": "./assets/hero-kerala-yacht.jpg",
+    "gallery": [
+      "./assets/hero-kerala-yacht.jpg",
+      "./assets/kerala-yacht-salon.jpg",
+      "./assets/kerala-yacht-dining.jpg",
+      "./assets/arabian-sea-superyacht.jpg"
+    ]
+  },
+  "yacht-19": {
+    "name": "Alleppey Pearl Heritage Luxury Yacht (Copy)",
+    "coverImage": "./assets/alleppey-heritage-yacht.jpg",
+    "gallery": [
+      "./assets/alleppey-heritage-yacht.jpg",
+      "./assets/kerala-yacht-dining.jpg",
+      "./assets/vembanad-catamaran.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-20": {
+    "name": "Azura 65 Fort Kochi Motor Yacht (Copy)",
+    "coverImage": "./assets/kochi-yacht-sunset.jpg",
+    "gallery": [
+      "./assets/kochi-yacht-sunset.jpg",
+      "./assets/kerala-yacht-salon.jpg",
+      "./assets/kerala-yacht-dining.jpg"
+    ]
+  },
+  "yacht-21": {
+    "name": "Marari Breeze 52 Luxury Flybridge (Copy)",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/kerala-yacht-dining.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-22": {
+    "name": "Marari Ocean Predator 85 Yacht (Copy 5) (Copy)",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/arabian-sea-superyacht.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-23": {
+    "name": "Marari Ocean Predator 85 Yacht (Copy 5) (Copy 2)",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/arabian-sea-superyacht.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-24": {
+    "name": "Marari Breeze 52 Luxury Flybridge (Copy) (Copy)",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/kerala-yacht-dining.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-25": {
+    "name": "Marari Breeze 52 Luxury Flybridge (Copy) (Copy 2)",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/kerala-yacht-dining.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-26": {
+    "name": "Marari Breeze 52 Luxury Flybridge (Copy) (Copy 2) (Copy)",
+    "coverImage": "./assets/marari-coastal-yacht.jpg",
+    "gallery": [
+      "./assets/marari-coastal-yacht.jpg",
+      "./assets/kerala-yacht-dining.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-27": {
+    "name": "Alleppey Pearl Heritage Luxury Yacht (Copy) (Copy)",
+    "coverImage": "./assets/alleppey-heritage-yacht.jpg",
+    "gallery": [
+      "./assets/alleppey-heritage-yacht.jpg",
+      "./assets/kerala-yacht-dining.jpg",
+      "./assets/vembanad-catamaran.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  },
+  "yacht-28": {
+    "name": "Vembanad Pearl Kumarakom Catamaran (Copy)",
+    "coverImage": "./assets/vembanad-catamaran.jpg",
+    "gallery": [
+      "./assets/vembanad-catamaran.jpg",
+      "./assets/kumarakom-sunset-yacht.jpg",
+      "./assets/kerala-yacht-dining.jpg"
+    ]
+  },
+  "yacht-29": {
+    "name": "Alleppey Pearl Heritage Luxury Yacht (Copy 2)",
+    "coverImage": "./assets/alleppey-heritage-yacht.jpg",
+    "gallery": [
+      "./assets/alleppey-heritage-yacht.jpg",
+      "./assets/kerala-yacht-dining.jpg",
+      "./assets/vembanad-catamaran.jpg",
+      "./assets/kerala-yacht-salon.jpg"
+    ]
+  }
+}

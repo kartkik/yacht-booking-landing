@@ -27,17 +27,33 @@
 
   // --- State ---
   let activeYacht = null;
+  let allYachts = [];
+  let siteContent = null;
   let activeGallery = [];
   let currentLightboxIdx = 0;
 
   // --- Init on DOM Ready ---
   document.addEventListener('DOMContentLoaded', () => {
-    initDetailPage();
+    fetch('/api/site')
+      .then(r => r.json())
+      .then(json => {
+        if (json.success && json.data) {
+          allYachts = Array.isArray(json.data.yachts) ? json.data.yachts : [];
+          siteContent = json.data.content || null;
+          initDetailPage(json.data.categories || []);
+          return;
+        }
+        throw new Error('Fallback');
+      })
+      .catch(() => {
+        allYachts = typeof YACHTS_DATA !== 'undefined' && Array.isArray(YACHTS_DATA) ? YACHTS_DATA : [];
+        initDetailPage([]);
+      });
   });
 
-  function initDetailPage() {
-    if (typeof YACHTS_DATA === 'undefined' || !Array.isArray(YACHTS_DATA) || YACHTS_DATA.length === 0) {
-      console.warn('YACHTS_DATA is not loaded.');
+  function initDetailPage(categories) {
+    if (!allYachts.length) {
+      console.warn('Yachts data is not available.');
       return;
     }
 
@@ -45,7 +61,51 @@
     const urlParams = new URLSearchParams(window.location.search);
     const yachtId = urlParams.get('id');
 
-    activeYacht = YACHTS_DATA.find(y => y.id === yachtId) || YACHTS_DATA[0];
+    activeYacht = allYachts.find(y => y.id === yachtId) || allYachts[0];
+
+    if (siteContent) {
+      if (siteContent.contact) {
+        const c = siteContent.contact;
+        const wa = String(c.whatsapp || '971585079941').replace(/\D/g, '') || '971585079941';
+        const tel = 'tel:' + String(c.phone || '+971 58 507 9941').replace(/\s+/g, '');
+        const defaultWaUrl = `https://wa.me/${wa}?text=${encodeURIComponent('Hi Dream Weaver Yacht Charter, I would like to inquire about a yacht booking in Dubai.')}`;
+        document.querySelectorAll('.whatsapp-header-btn, .btn-floating-wa, .mobile-drawer .btn-modal-whatsapp').forEach(a => { a.href = defaultWaUrl; });
+        document.querySelectorAll('.mobile-bar-call-btn, #footer-phone-link, .btn-sidebar-sub[href^="tel:"]').forEach(a => { a.href = tel; });
+        const phoneText = document.getElementById('footer-phone-text');
+        const emailLink = document.getElementById('footer-email-link');
+        const emailText = document.getElementById('footer-email-text');
+        const addrText = document.getElementById('footer-address-text');
+        if (phoneText && c.phone) phoneText.textContent = c.phone;
+        if (emailLink && c.email) {
+          emailLink.href = c.email.includes('@') ? `mailto:${c.email}` : (c.email.startsWith('http') ? c.email : `https://${c.email}`);
+        }
+        if (emailText && c.email) emailText.textContent = c.email;
+        if (addrText && c.address) addrText.textContent = c.address;
+      }
+      if (siteContent.footer) {
+        const f = siteContent.footer;
+        if (f.brandLogo) document.querySelectorAll('.brand-emblem').forEach(img => { img.src = f.brandLogo; });
+        if (f.brandTitle) {
+          const parts = f.brandTitle.trim().split(' ');
+          const first = parts.shift();
+          const rest = parts.length ? ` <span class="text-gold">${parts.join(' ')}</span>` : '';
+          document.querySelectorAll('.brand-title, .footer-brand-title').forEach(el => { el.innerHTML = `${first}${rest}`; });
+        }
+        if (f.brandSubtitle) document.querySelectorAll('.brand-sub').forEach(el => { el.textContent = f.brandSubtitle; });
+        const bio = document.getElementById('footer-bio');
+        const copy = document.getElementById('footer-copyright');
+        if (bio && f.bio) bio.textContent = f.bio;
+        if (copy && f.copyright) copy.textContent = f.copyright;
+      }
+    }
+
+    if (categories && categories.length) {
+      const cat = categories.find(c => c.id === activeYacht.categoryId || c.slug === activeYacht.categorySlug);
+      const breadcrumbCat = document.getElementById('breadcrumb-category');
+      if (breadcrumbCat && cat) {
+        breadcrumbCat.href = `index.html#cat-${cat.slug}-sec`;
+      }
+    }
 
     // Build rich gallery array (ensure at least 5 photos)
     const rawGallery = (activeYacht.gallery && activeYacht.gallery.length > 0)
@@ -153,7 +213,6 @@
     const specBaths = document.getElementById('spec-baths');
     const specSpeed = document.getElementById('spec-speed');
     const specBerth = document.getElementById('spec-berth');
-    const faqCost = document.getElementById('faq-cost-ans');
 
     if (headingEl) headingEl.textContent = `The ${activeYacht.name} Experience`;
     if (contentEl) {
@@ -168,26 +227,30 @@
     if (specLength) specLength.textContent = activeYacht.length;
     if (specGuests) specGuests.textContent = `${activeYacht.guestCapacity} Day Guests`;
 
-    // Dynamic staterooms & bathrooms derived from length
+    // Dynamic staterooms & bathrooms derived from yacht data or length
     const lenM = parseInt(activeYacht.length, 10) || 20;
-    const cabinsCount = lenM >= 35 ? '4-5 VIP Staterooms' : (lenM >= 25 ? '3 Luxury Staterooms' : '2 Staterooms');
-    const bathsCount = lenM >= 35 ? '4 En-suite Bathrooms' : (lenM >= 25 ? '3 En-suite Bathrooms' : '2 Marine Heads');
-    const speed = lenM >= 30 ? '26 Knots' : (lenM >= 20 ? '22 Knots' : '18 Knots');
+    const cabinsCount = activeYacht.cabins || activeYacht.specifications?.cabins || (lenM >= 35 ? '4-5 VIP Staterooms' : (lenM >= 25 ? '3 Luxury Staterooms' : '2 Staterooms'));
+    const bathsCount = activeYacht.bathrooms || activeYacht.specifications?.bathrooms || (lenM >= 35 ? '4 En-suite Bathrooms' : (lenM >= 25 ? '3 En-suite Bathrooms' : '2 Marine Heads'));
+    const speed = activeYacht.speed || activeYacht.specifications?.speed || (lenM >= 30 ? '26 Knots' : (lenM >= 20 ? '22 Knots' : '18 Knots'));
 
-    let berth = 'Bolgatty Marina Yacht Club, Kochi';
-    if (activeYacht.name.toLowerCase().includes('alleppey')) berth = 'Punnamada Jetty, Alleppey';
-    else if (activeYacht.name.toLowerCase().includes('vembanad') || activeYacht.name.toLowerCase().includes('kumarakom')) berth = 'Kumarakom Lake Jetty';
-    else if (activeYacht.name.toLowerCase().includes('marari')) berth = 'Marari Coast Anchorage & Bolgatty';
+    let berth = activeYacht.berth || activeYacht.specifications?.berth || 'Dubai Harbour Yacht Club';
 
     if (specCabins) specCabins.textContent = cabinsCount;
     if (specBaths) specBaths.textContent = bathsCount;
     if (specSpeed) specSpeed.textContent = speed;
     if (specBerth) specBerth.textContent = berth;
 
-    if (faqCost) {
-      const halfDay = Math.round(activeYacht.priceINR * 4 * 0.95);
-      const fullDay = Math.round(activeYacht.priceINR * 8 * 0.85);
-      faqCost.textContent = `The ${activeYacht.name} is available from ${formatPrice(activeYacht.priceINR)} per hour, ${formatPrice(halfDay)} for a 4-hour half day, and ${formatPrice(fullDay)} for an 8-hour full day charter. Captain, crew, fuel, and fresh refreshments are all included.`;
+    const amenitiesEl = document.getElementById('detail-amenities-list');
+    const amenitiesList = (Array.isArray(activeYacht.amenities) && activeYacht.amenities.length)
+      ? activeYacht.amenities
+      : (Array.isArray(activeYacht.features) ? activeYacht.features : []);
+    if (amenitiesEl && amenitiesList.length) {
+      amenitiesEl.innerHTML = amenitiesList.map(a => `
+        <div class="amenity-item">
+          <svg class="amenity-icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>${String(a).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>
+        </div>
+      `).join('');
     }
   }
 
@@ -251,11 +314,13 @@
       });
       const addonStr = addons.length > 0 ? ` with ${addons.join(', ')}` : '';
 
+      const waNumber = (siteContent?.contact?.whatsapp ? String(siteContent.contact.whatsapp).replace(/\D/g, '') : '') || '971585079941';
+      const brandLabel = siteContent?.footer?.brandTitle || 'Dream Weaver Yacht Charter';
       const msg = encodeURIComponent(
-        `Hi Anjali! I'd like to book ${activeYacht.name} for ${dur} hours on ${date} for ${guests} guests${addonStr}. Estimated Quote: ${totalText}. Is this yacht available?`
+        `Hi ${brandLabel}! I'd like to book ${activeYacht.name} for ${dur} hours on ${date} for ${guests} guests${addonStr}. Estimated Quote: ${totalText}. Is this yacht available?`
       );
 
-      window.open(`https://wa.me/919876543210?text=${msg}`, '_blank');
+      window.open(`https://wa.me/${waNumber}?text=${msg}`, '_blank');
     }
 
     if (submitBtn) submitBtn.addEventListener('click', handleWhatsAppSubmit);
@@ -379,7 +444,7 @@
     if (!container) return;
 
     // Pick 3 yachts different from active
-    const related = YACHTS_DATA.filter(y => y.id !== activeYacht.id).slice(0, 3);
+    const related = allYachts.filter(y => y.id !== activeYacht.id).slice(0, 3);
     container.innerHTML = '';
 
     related.forEach(yacht => {
@@ -429,7 +494,7 @@
             title: activeYacht ? activeYacht.name : document.title,
             text: `Check out ${activeYacht ? activeYacht.name : 'this yacht'} on Elite Rentals Kerala!`,
             url: window.location.href
-          }).catch(() => {});
+          }).catch(() => { });
         } else {
           navigator.clipboard.writeText(window.location.href);
           alert('Link to yacht details copied to clipboard!');

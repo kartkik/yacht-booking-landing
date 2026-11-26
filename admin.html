@@ -1,290 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Admin — Elite Rentals Kerala</title>
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:system-ui,-apple-system,sans-serif;background:#0d1117;color:#e6edf3;min-height:100vh;padding:2rem 1rem 5rem}
-    .wrap{max-width:860px;margin:0 auto}
-    .card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:2rem 1.75rem;margin-bottom:2rem}
-    .logo{display:flex;align-items:center;gap:.75rem;margin-bottom:1.75rem}
-    .logo-icon{width:38px;height:38px;background:#b08a3e;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
-    .logo-name{font-size:1rem;font-weight:600}.logo-sub{font-size:.7rem;color:#8b949e}
-    h1{font-size:1.2rem;font-weight:700;margin-bottom:.2rem}
-    h2{font-size:1.05rem;font-weight:700;margin-bottom:.2rem}
-    .sub{font-size:.78rem;color:#8b949e;margin-bottom:1.5rem}
-    .field+.field{margin-top:1.1rem}
-    label{display:block;font-size:.72rem;font-weight:700;color:#8b949e;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.35rem}
-    input[type=text],textarea{width:100%;background:#0d1117;border:1px solid #30363d;border-radius:8px;color:#e6edf3;font-size:.88rem;padding:.6rem .8rem;outline:none;transition:border-color .2s;resize:vertical}
-    input[type=text]:focus,textarea:focus{border-color:#b08a3e}
-    .upbox{border:2px dashed #30363d;border-radius:10px;padding:1.1rem;text-align:center;cursor:pointer;position:relative;transition:border-color .2s,background .2s;margin-top:.45rem}
-    .upbox:hover{border-color:#b08a3e;background:rgba(176,138,62,.05)}
-    .upbox input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-    .upbox-icon{font-size:1.5rem;margin-bottom:.3rem}.upbox-hint{font-size:.72rem;color:#8b949e}.upbox-hint strong{color:#b08a3e}
-    .prev-img{width:100%;max-height:150px;object-fit:cover;border-radius:8px;border:1px solid #30363d;margin-top:.45rem;display:block}
-    .prev-label{font-size:.68rem;color:#8b949e;margin:.4rem 0 .15rem}
-    .multi-prev{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
-    .multi-prev img{width:68px;height:50px;object-fit:cover;border-radius:6px;border:1px solid #30363d}
-    .btn-row{display:flex;gap:.65rem;align-items:center;margin-top:1.4rem}
-    .btn-gold{flex:1;background:#b08a3e;color:#0d1117;border:none;border-radius:8px;padding:.7rem 1.1rem;font-size:.87rem;font-weight:700;cursor:pointer;transition:background .2s}
-    .btn-gold:hover{background:#c89f4f}.btn-gold:disabled{opacity:.5;cursor:not-allowed}
-    .btn-ghost{background:transparent;color:#8b949e;border:1px solid #30363d;border-radius:8px;padding:.7rem 1rem;font-size:.82rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
-    .btn-ghost:hover{color:#e6edf3;border-color:#8b949e}
-    .toast{margin-top:.9rem;padding:.6rem .85rem;border-radius:8px;font-size:.8rem;font-weight:600;display:none}
-    .toast.ok{background:#0f3d20;border:1px solid #196c33;color:#56d364;display:block}
-    .toast.er{background:#3d0f0f;border:1px solid #6c1919;color:#f85149;display:block}
-    .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(13,17,23,.4);border-top-color:#0d1117;border-radius:50%;animation:sp .6s linear infinite;vertical-align:middle;margin-right:4px}
-    @keyframes sp{to{transform:rotate(360deg)}}
-    .tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.4rem}
-    .tab{background:#0d1117;border:1px solid #30363d;color:#8b949e;border-radius:20px;padding:.38rem .9rem;font-size:.75rem;font-weight:700;cursor:pointer;transition:all .2s}
-    .tab.on{background:#b08a3e;border-color:#b08a3e;color:#0d1117}
-    .ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.1rem}
-    .ycard{background:#0d1117;border:1px solid #21262d;border-radius:10px;padding:1.1rem}
-    .ycard-top{display:flex;align-items:center;gap:.5rem;margin-bottom:.7rem}
-    .yid{background:#21262d;color:#8b949e;font-size:.65rem;font-weight:700;padding:.18rem .45rem;border-radius:4px;text-transform:uppercase;white-space:nowrap}
-    .yname-disp{font-size:.85rem;font-weight:600;color:#e6edf3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .ycover{width:100%;height:110px;object-fit:cover;border-radius:8px;border:1px solid #30363d;display:block;margin-bottom:.7rem;background:#21262d}
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CMS — Dream Weaver Yacht Charter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="icon" type="image/jpeg" href="./assets/dream-weaver-logo.jpg" />
+  <link rel="stylesheet" href="./admin.css" />
 </head>
 <body>
-<div class="wrap">
 
-  <!-- ── HERO EDITOR ──────────────────────────────────────────── -->
-  <div class="card">
-    <div class="logo">
-      <div class="logo-icon">⚓</div>
-      <div><div class="logo-name">Elite Rentals Kerala</div><div class="logo-sub">Content Admin Panel</div></div>
-    </div>
-    <h1>Hero Section</h1>
-    <p class="sub">Title, description &amp; background image — goes live immediately.</p>
-    <form id="heroForm" enctype="multipart/form-data">
-      <div class="field">
-        <label for="heroTitle">Hero Title</label>
-        <input type="text" id="heroTitle" name="heroTitle" placeholder="Yacht Rental Kerala."/>
-      </div>
-      <div class="field">
-        <label for="heroDesc">Hero Description</label>
-        <textarea id="heroDesc" name="heroDescription" rows="3" placeholder="Enter subtitle…"></textarea>
-      </div>
-      <div class="field">
-        <label>Background Image</label>
-        <p class="prev-label">Current:</p>
-        <img id="heroCur" src="" alt="Current hero" class="prev-img"/>
-        <div class="upbox" style="margin-top:.6rem">
-          <input type="file" id="heroFile" name="heroImage" accept="image/*"/>
-          <div class="upbox-icon">🖼️</div>
-          <div class="upbox-hint"><strong>Click to upload</strong> or drag &amp; drop — PNG/JPG/WebP, max 10 MB</div>
-        </div>
-        <div id="heroNewWrap" style="display:none">
-          <p class="prev-label" style="margin-top:.5rem">New preview:</p>
-          <img id="heroNew" src="" alt="New preview" class="prev-img"/>
+  <!-- ── LOGIN VIEW ──────────────────────────────────────────────────────── -->
+  <div id="login-view" class="login-screen" style="display:none;">
+    <form id="login-form" class="login-card">
+      <div class="login-brand">
+        <img src="./assets/dream-weaver-logo.jpg" alt="Dream Weaver Logo" />
+        <div>
+          <h1>Dream Weaver</h1>
+          <p>Yacht Charter Admin CMS</p>
         </div>
       </div>
-      <div class="btn-row">
-        <button type="submit" class="btn-gold" id="heroBtn">Save Hero</button>
-        <a href="/index.html" target="_blank" class="btn-ghost">↗ Preview Site</a>
+
+      <div class="field">
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username" class="input" autocomplete="username" required placeholder="Enter admin username" />
       </div>
-      <div class="toast" id="heroToast"></div>
+
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" class="input" autocomplete="current-password" required placeholder="Enter password" />
+      </div>
+
+      <div id="login-error" class="toast-item er" style="display:none; margin-bottom:0.9rem;"></div>
+
+      <button type="submit" id="login-submit-btn" class="btn btn-gold" style="width:100%; padding:0.75rem;">
+        Sign In to Dashboard
+      </button>
     </form>
   </div>
 
-  <!-- ── FLEET MANAGER ────────────────────────────────────────── -->
-  <div class="card">
-    <h2>Fleet Card Manager</h2>
-    <p class="sub">Edit name, cover photo and gallery for every yacht. Changes go live instantly on the main site.</p>
-    <div class="tabs" id="tabs">
-      <button class="tab on" data-cat="comfort">Comfort Class</button>
-      <button class="tab" data-cat="comfort-plus">Comfort Plus</button>
-      <button class="tab" data-cat="business">Business Class</button>
-      <button class="tab" data-cat="first-class">First Class</button>
-      <button class="tab" data-cat="exclusive">Exclusive</button>
-    </div>
-    <div class="ygrid" id="ygrid">
-      <p id="yloading" style="color:#8b949e;font-size:.82rem">Loading fleet data…</p>
+  <!-- ── DASHBOARD SHELL ─────────────────────────────────────────────────── -->
+  <div id="app-shell" class="admin-shell" style="display:none;">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <img src="./assets/dream-weaver-logo.jpg" alt="Dream Weaver" />
+        <div>
+          <div class="sidebar-brand-title">Dream Weaver</div>
+          <div class="sidebar-brand-sub">Yacht CMS Pro</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button type="button" class="nav-btn active" data-view="dashboard">📊 Dashboard</button>
+        <button type="button" class="nav-btn" data-view="categories">🗂️ Categories</button>
+        <button type="button" class="nav-btn" data-view="yachts">🛥️ Yachts &amp; Fleet</button>
+        <button type="button" class="nav-btn" data-view="hero">🖼️ Hero Section</button>
+        <button type="button" class="nav-btn" data-view="content">📝 Website Content</button>
+        <button type="button" class="nav-btn" data-view="media">🗃️ Media Manager</button>
+        <button type="button" class="nav-btn" data-view="security">🔐 Security &amp; Backups</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="./index.html" target="_blank" class="btn" style="justify-content:flex-start;">↗ View Live Website</a>
+        <button type="button" id="logout-btn" class="btn btn-danger" style="justify-content:flex-start;">⏻ Log Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Toggle Menu">☰</button>
+          <h2 class="page-title" id="topbar-title">Dashboard Overview</h2>
+        </div>
+        <div class="topbar-actions">
+          <span class="admin-user-pill" id="admin-user-badge">Admin</span>
+          <a href="./index.html" target="_blank" class="btn btn-sm">Preview Site</a>
+        </div>
+      </header>
+
+      <main class="content-wrap" id="view-root"></main>
     </div>
   </div>
 
-</div>
-<script src="./yachts-data.js"></script>
-<script>
-/* ── Helpers ─────────────────────────────────────────────────────────────── */
-function toast(id, msg, type) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.textContent = msg;
-  el.className = 'toast ' + type;
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.className = 'toast', 4500);
-}
-function setBtn(id, busy, label) {
-  const b = document.getElementById(id);
-  if (!b) return;
-  b.disabled = busy;
-  b.innerHTML = busy ? '<span class="spin"></span>Saving…' : label;
-}
-
-/* ── HERO ────────────────────────────────────────────────────────────────── */
-(async () => {
-  try {
-    const j = await fetch('/api/content').then(r => r.json());
-    if (!j.success) return;
-    document.getElementById('heroTitle').value = j.data.heroTitle || '';
-    document.getElementById('heroDesc').value  = j.data.heroDescription || '';
-    document.getElementById('heroCur').src      = j.data.heroImage || '';
-  } catch(e) { toast('heroToast', 'Could not load: ' + e.message, 'er'); }
-})();
-
-document.getElementById('heroFile').addEventListener('change', function() {
-  const f = this.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = e => {
-    document.getElementById('heroNew').src = e.target.result;
-    document.getElementById('heroNewWrap').style.display = 'block';
-  };
-  r.readAsDataURL(f);
-});
-
-document.getElementById('heroForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  setBtn('heroBtn', true, 'Save Hero');
-  try {
-    const fd = new FormData(this);
-    if (!document.getElementById('heroFile').files[0]) fd.delete('heroImage');
-    const j = await fetch('/api/content', { method: 'POST', body: fd }).then(r => r.json());
-    if (!j.success) throw new Error(j.message);
-    document.getElementById('heroCur').src = j.data.heroImage || '';
-    document.getElementById('heroNewWrap').style.display = 'none';
-    document.getElementById('heroFile').value = '';
-    toast('heroToast', '✅ Hero saved!', 'ok');
-  } catch(err) { toast('heroToast', '❌ ' + err.message, 'er'); }
-  finally { setBtn('heroBtn', false, 'Save Hero'); }
-});
-
-/* ── FLEET ───────────────────────────────────────────────────────────────── */
-let activeCat = 'comfort';
-let overrides = {};
-
-async function loadOverrides() {
-  try {
-    const j = await fetch('/api/yachts').then(r => r.json());
-    if (j.success) overrides = j.data || {};
-  } catch {}
-}
-
-function renderGrid() {
-  const grid = document.getElementById('ygrid');
-  document.getElementById('yloading')?.remove();
-  grid.innerHTML = '';
-
-  const list = (typeof YACHTS_DATA !== 'undefined' ? YACHTS_DATA : [])
-    .filter(y => y.categorySlug === activeCat);
-
-  if (!list.length) {
-    grid.innerHTML = '<p style="color:#8b949e;font-size:.82rem">No yachts in this category.</p>';
-    return;
-  }
-
-  list.forEach(yacht => {
-    const ov    = overrides[yacht.id] || {};
-    const name  = ov.name       || yacht.name;
-    const cover = ov.coverImage || yacht.coverImage;
-
-    const el = document.createElement('div');
-    el.className = 'ycard';
-    el.innerHTML = `
-      <div class="ycard-top">
-        <span class="yid">${yacht.id}</span>
-        <span class="yname-disp" id="dn-${yacht.id}">${name}</span>
+  <!-- ── REUSABLE MODAL ──────────────────────────────────────────────────── -->
+  <div id="cms-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div id="cms-modal-box" class="modal-box">
+      <div class="modal-header">
+        <h3 id="cms-modal-title">Modal</h3>
+        <button type="button" id="cms-modal-close" class="modal-close" aria-label="Close">&times;</button>
       </div>
-      <img class="ycover" id="cv-${yacht.id}" src="${cover}" alt="${name}"/>
-      <div class="field">
-        <label for="nm-${yacht.id}">Yacht Name</label>
-        <input type="text" id="nm-${yacht.id}" value="${name.replace(/"/g,'&quot;')}" placeholder="Enter name…"/>
-      </div>
-      <div class="field" style="margin-top:.8rem">
-        <label>Cover Photo</label>
-        <div class="upbox">
-          <input type="file" id="cf-${yacht.id}" accept="image/*"/>
-          <div class="upbox-icon">🖼️</div>
-          <div class="upbox-hint"><strong>Click to upload</strong> cover photo</div>
-        </div>
-      </div>
-      <div class="field" style="margin-top:.8rem">
-        <label>Gallery Photos <span style="font-weight:400;text-transform:none;font-size:.7rem;color:#555">(up to 10)</span></label>
-        <div class="upbox">
-          <input type="file" id="gf-${yacht.id}" accept="image/*" multiple/>
-          <div class="upbox-icon">🗂️</div>
-          <div class="upbox-hint"><strong>Click to upload</strong> multiple gallery images</div>
-        </div>
-        <div class="multi-prev" id="gp-${yacht.id}"></div>
-      </div>
-      <div class="btn-row" style="margin-top:.9rem">
-        <button class="btn-gold" id="sb-${yacht.id}" onclick="saveYacht('${yacht.id}')">Save</button>
-      </div>
-      <div class="toast" id="tt-${yacht.id}"></div>`;
-    grid.appendChild(el);
+      <div id="cms-modal-body" class="modal-body"></div>
+      <div id="cms-modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
 
-    document.getElementById('cf-' + yacht.id).addEventListener('change', function() {
-      const f = this.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = e => { document.getElementById('cv-' + yacht.id).src = e.target.result; };
-      r.readAsDataURL(f);
-    });
+  <div id="toast-stack" class="toast-stack"></div>
 
-    document.getElementById('gf-' + yacht.id).addEventListener('change', function() {
-      const wrap = document.getElementById('gp-' + yacht.id);
-      wrap.innerHTML = '';
-      Array.from(this.files).forEach(f => {
-        const r = new FileReader();
-        r.onload = e => {
-          const img = document.createElement('img');
-          img.src = e.target.result;
-          wrap.appendChild(img);
-        };
-        r.readAsDataURL(f);
-      });
-    });
-  });
-}
-
-async function saveYacht(id) {
-  setBtn('sb-' + id, true, 'Save');
-  try {
-    const fd   = new FormData();
-    const name = document.getElementById('nm-' + id).value.trim();
-    const cf   = document.getElementById('cf-' + id).files[0];
-    const gfs  = document.getElementById('gf-' + id).files;
-
-    if (name) fd.append('name', name);
-    if (cf)   fd.append('coverImage', cf);
-    Array.from(gfs).forEach(f => fd.append('galleryImages', f));
-
-    const j = await fetch('/api/yacht/' + id, { method: 'POST', body: fd }).then(r => r.json());
-    if (!j.success) throw new Error(j.message);
-
-    overrides[id] = j.data;
-    if (j.data.name)        document.getElementById('dn-' + id).textContent = j.data.name;
-    if (j.data.coverImage)  document.getElementById('cv-' + id).src = j.data.coverImage + '?t=' + Date.now();
-    document.getElementById('cf-' + id).value = '';
-    document.getElementById('gf-' + id).value = '';
-    document.getElementById('gp-' + id).innerHTML = '';
-    toast('tt-' + id, '✅ Saved!', 'ok');
-  } catch(err) { toast('tt-' + id, '❌ ' + err.message, 'er'); }
-  finally { setBtn('sb-' + id, false, 'Save'); }
-}
-window.saveYacht = saveYacht;
-
-document.getElementById('tabs').addEventListener('click', e => {
-  const btn = e.target.closest('.tab'); if (!btn) return;
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
-  btn.classList.add('on');
-  activeCat = btn.getAttribute('data-cat');
-  renderGrid();
-});
-
-loadOverrides().then(renderGrid);
-</script>
+  <script src="./admin.js"></script>
 </body>
 </html>
