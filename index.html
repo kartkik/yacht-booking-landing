@@ -208,22 +208,22 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-banner-card">
-          <!-- Background Image (Responsive Picture for Mobile & Desktop) -->
+          <!-- Background Image — updated dynamically via /api/content -->
           <picture>
-            <source media="(max-width: 640px)" srcset="./assets/hero-kerala-yacht.jpg" type="image/jpeg" />
+            <source media="(max-width: 640px)" srcset="./assets/hero-kerala-yacht.jpg" type="image/jpeg" id="hero-src-mobile" />
             <img src="./assets/hero-kerala-yacht.jpg"
-              alt="Luxury Yacht in Kerala Backwaters" class="hero-img-bg" fetchpriority="high" decoding="async" />
+              alt="Luxury Yacht in Kerala Backwaters" class="hero-img-bg" fetchpriority="high" decoding="async" id="hero-img-bg" />
           </picture>
           <div class="hero-overlay-dark" aria-hidden="true"></div>
           <div class="hero-overlay-gradient" aria-hidden="true"></div>
 
           <!-- Hero Content -->
           <div class="hero-content">
-            <h1 class="hero-title">
+            <h1 class="hero-title" id="hero-title-el">
               <span class="text-gold">Yacht</span> Rental Kerala<span class="text-gold">.</span>
             </h1>
 
-            <p class="hero-subtitle">
+            <p class="hero-subtitle" id="hero-subtitle-el">
               Elite Rentals Kerala Ranks #1 for Luxury Maritime Charters. Cruise the tranquil backwaters, Vembanad Lake, and the Arabian Sea aboard our hand-selected fleet of Category-A yachts.
             </p>
 
@@ -1167,6 +1167,47 @@
   <!-- Scripts -->
   <script src="yachts-data.js"></script>
   <script src="app.js"></script>
+
+  <!-- CMS: load hero content from backend -->
+  <script>
+    (function () {
+      fetch('/api/content')
+        .then(r => r.json())
+        .then(json => {
+          if (!json.success) return;
+          var d = json.data;
+
+          // Update background image
+          if (d.heroImage) {
+            var bg  = document.getElementById('hero-img-bg');
+            var src = document.getElementById('hero-src-mobile');
+            if (bg)  bg.src     = d.heroImage;
+            if (src) src.srcset = d.heroImage;
+          }
+
+          // Update title (keep gold styling on first word)
+          if (d.heroTitle) {
+            var titleEl = document.getElementById('hero-title-el');
+            if (titleEl) {
+              var parts = d.heroTitle.trim().split(' ');
+              var first = parts.shift();
+              titleEl.innerHTML =
+                '<span class="text-gold">' + first + '</span>' +
+                (parts.length ? ' ' + parts.join(' ') : '');
+            }
+          }
+
+          // Update subtitle
+          if (d.heroDescription) {
+            var subEl = document.getElementById('hero-subtitle-el');
+            if (subEl) subEl.textContent = d.heroDescription;
+          }
+        })
+        .catch(function () {
+          // Backend not running — static fallback is already in HTML
+        });
+    })();
+  </script>
 </body>
 
 </html>

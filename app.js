@@ -213,26 +213,38 @@
       console.warn('YACHTS_DATA is not available.');
       return;
     }
+    // Load admin CMS overrides then render merged data
+    fetch('/api/yachts')
+      .then(r => r.json())
+      .then(json => renderFleetWithOverrides((json.success && json.data) ? json.data : {}))
+      .catch(()  => renderFleetWithOverrides({}));
+  }
+
+  function renderFleetWithOverrides(overrides) {
+    const merged = YACHTS_DATA.map(yacht => {
+      const ov = overrides[yacht.id];
+      if (!ov) return yacht;
+      return Object.assign({}, yacht, {
+        name:       ov.name       || yacht.name,
+        coverImage: ov.coverImage || yacht.coverImage,
+        gallery:    (ov.gallery && ov.gallery.length > 0) ? ov.gallery : yacht.gallery
+      });
+    });
 
     const categories = [
-      { id: 'comfort', containerId: 'track-comfort' },
+      { id: 'comfort',      containerId: 'track-comfort'      },
       { id: 'comfort-plus', containerId: 'track-comfort-plus' },
-      { id: 'business', containerId: 'track-business' },
-      { id: 'first-class', containerId: 'track-first-class' },
-      { id: 'exclusive', containerId: 'track-exclusive' }
+      { id: 'business',     containerId: 'track-business'     },
+      { id: 'first-class',  containerId: 'track-first-class'  },
+      { id: 'exclusive',    containerId: 'track-exclusive'    }
     ];
 
     categories.forEach(({ id, containerId }) => {
       const container = document.getElementById(containerId);
       if (!container) return;
-
-      const filteredYachts = YACHTS_DATA.filter(y => y.categorySlug === id);
+      const yachts = merged.filter(y => y.categorySlug === id);
       container.innerHTML = '';
-
-      filteredYachts.forEach((yacht) => {
-        const card = createYachtCard(yacht);
-        container.appendChild(card);
-      });
+      yachts.forEach(yacht => container.appendChild(createYachtCard(yacht)));
     });
   }
 
