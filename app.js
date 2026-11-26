@@ -261,7 +261,7 @@
     const gallery = (yacht.gallery && yacht.gallery.length > 0) ? yacht.gallery : [yacht.coverImage];
 
     card.innerHTML = `
-      <div class="yacht-media-container">
+      <div class="yacht-media-container" style="cursor:pointer;" onclick="window.location.href='yacht-detail.html?id=${yacht.id}'">
         <img src="${gallery[0]}" alt="${yacht.name}" class="yacht-img" loading="lazy">
         
         <button type="button" class="card-nav-arrow prev" aria-label="Previous Photo">
